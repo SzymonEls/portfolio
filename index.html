@@ -594,7 +594,7 @@
                 right: 0;
             }
 
-            /* Wszystko ma się zmieścić na jednej kartce A4, stąd ciasna
+            /* CV i trzy projekty mają się zmieścić na pierwszej kartce A4, stąd ciasna
                typografia i poskracane odstępy w całym tym bloku.
 
                Skala druku - każdy rozmiar tekstu na stronie należy do jednego
@@ -821,29 +821,40 @@
             }
 
             /* Języki w jednej linii - oszczędza miejsce, dzięki któremu
-               trzecia karta projektu mieści się na kartce. */
+               trzecia karta projektu mieści się na pierwszej kartce. */
             .cv-list-inline li {
                 display: inline-block;
                 margin: 0 4mm 0 0;
             }
 
             /* Akapity w "O mnie" bez pustych linii między nimi - też dla
-               zmieszczenia się na jednej kartce. */
+               zmieszczenia się na pierwszej kartce. */
             .cv-summary br + br {
                 display: none;
             }
 
+            /* Zwykły blok zamiast siatki - podział strony między kartami
+               działa w nim pewnie w każdej przeglądarce. */
             .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 1.2mm;
+                display: block;
             }
 
-            /* Dalsze karty nie mieszczą się na kartce - na papierze zostają
-               trzy projekty, resztę czytelnik znajdzie pod adresem GitHuba
-               ze stopki. Klasa siedzi na karcie w HTML, więc gdy kolejność
+            .project-card + .project-card {
+                margin-top: 1.2mm;
+            }
+
+            /* Pierwsza kartka: CV i trzy projekty. Od karty z tą klasą zaczyna
+               się druga. Klasa siedzi na karcie w HTML, więc gdy kolejność
                projektów się zmieni, wystarczy ją przenieść. */
-            .project-description .no-print,
-            .project-card.no-print {
+            .project-card.print-new-page {
+                break-before: page;
+                page-break-before: always;
+                margin-top: 0;
+            }
+
+            /* Fragment opisu pomijany na papierze, żeby pierwsza strona
+               się nie przelała. */
+            .project-description .no-print {
                 display: none;
             }
 
@@ -879,8 +890,19 @@
                 display: none;
             }
 
+            /* Tagi i linki stają w jednej linii, jeśli się zmieszczą - inaczej
+               linki schodzą niżej. Oszczędza to wiersz na karcie. */
             .project-info {
                 padding: 1.2mm 2.5mm;
+                flex-flow: row wrap;
+                align-content: flex-start;
+                align-items: flex-start;
+                column-gap: 1mm;
+            }
+
+            .project-title,
+            .project-description {
+                flex: 0 0 100%;
             }
 
             .project-title {
@@ -894,7 +916,7 @@
             }
 
             .project-tags {
-                gap: 1.5mm;
+                gap: 1mm;
                 margin-bottom: 1.5mm;
             }
 
@@ -1079,7 +1101,7 @@
                         I build Python web apps end to end - from the data model to the server they run on - and connect them to AI models: through MCP, Claude works directly on the data in my apps. Everything ships in Docker, and a service I wrote redeploys my projects on every commit.
                         <br /><br />
 
-                        I build tools I actually need: the project manager below exists because nothing matched the way I plan my work. I also work in a team, including on a transit planner for Wrocław. These are my most important projects; the rest are on my GitHub.
+                        I build tools I actually need: the project manager below exists because nothing matched the way I plan my work, and the wiki so that Claude remembers decisions and materials between conversations. I use them every day, so I quickly see what is worth improving. I also work in a team, including on a transit planner for Wrocław, where changes go through pull requests and code review. The rest of my projects are on my GitHub.
                         <br /><br />
 
                         I'm looking for an internship or part-time work building AI-based solutions.
@@ -1087,20 +1109,20 @@
                 </article>
 
                 <article class="cv-panel">
-                    <h3><svg class="icon icon-inline" aria-hidden="true"><use href="#i-work"></use></svg>Client work</h3>
+                    <h3><svg class="icon icon-inline" aria-hidden="true"><use href="#i-edu"></use></svg>Education</h3>
                     <div class="cv-item">
                         <div class="cv-item-head">
-                            <h4>Online shop for a local business</h4>
-                            <span class="cv-date">in progress</span>
+                            <h4>Politechnika Wrocławska (Wrocław University of Science and Technology)</h4>
+                            <span class="cv-date">from Oct 2026</span>
                         </div>
-                        <span class="cv-meta">WooCommerce, built in a team of two: payments, InPost shipping integration and a custom plugin.</span>
+                        <span class="cv-meta">Artificial Intelligence</span>
                     </div>
                     <div class="cv-item">
                         <div class="cv-item-head">
-                            <h4>Booking system for vehicle inspection stations</h4>
-                            <span class="cv-date">Dec 2026</span>
+                            <h4>Akademickie Liceum Ogólnokształcące Politechniki Wrocławskiej (ALO PWr)</h4>
+                            <span class="cv-date">2022 - 2026</span>
                         </div>
-                        <span class="cv-meta">A demo built on my own initiative: online booking with SMS and e-mail reminders.</span>
+                        <span class="cv-meta">secondary school · graduated (Matura exam)</span>
                     </div>
                 </article>
 
@@ -1109,15 +1131,6 @@
                     <ul class="cv-list">
                         <!-- data-print: skrócony adres dopisywany przy druku (patrz @media print) -->
                         <li data-print="freecodecamp.org/certification/szymon_elsner/relational-databases-v9"><a href="https://www.freecodecamp.org/certification/szymon_elsner/relational-databases-v9" target="_blank" rel="noopener noreferrer">Relational Databases</a> <span class="cv-issuer">· freeCodeCamp</span></li>
-                    </ul>
-                </article>
-
-                <article class="cv-panel">
-                    <h3><svg class="icon icon-inline" aria-hidden="true"><use href="#i-lang"></use></svg>Languages</h3>
-                    <ul class="cv-list cv-list-inline">
-                        <li>Polish - native</li>
-                        <li>English - B2</li>
-                        <li>German - A1</li>
                     </ul>
                 </article>
             </div>
@@ -1146,34 +1159,23 @@
                         <span class="tag">MCP</span>
                         <span class="tag">Claude Code</span>
                         <span class="tag">API integrations</span>
-                        <span class="tag">JSON / CSV</span>
                         <span class="tag">Git</span>
                         <span class="tag">Docker</span>
                         <span class="tag">CI/CD</span>
                         <span class="tag">Bash</span>
                         <span class="tag">Nginx and server management</span>
                         <span class="tag">MS Office</span>
-                        <span class="tag">TypeScript, Svelte (basics)</span>
                         <span class="tag">UX design</span>
                     </div>
                 </article>
 
                 <article class="cv-panel">
-                    <h3><svg class="icon icon-inline" aria-hidden="true"><use href="#i-edu"></use></svg>Education</h3>
-                    <div class="cv-item">
-                        <div class="cv-item-head">
-                            <h4>Politechnika Wrocławska (Wrocław University of Science and Technology)</h4>
-                            <span class="cv-date">from Oct 2026</span>
-                        </div>
-                        <span class="cv-meta">Artificial Intelligence</span>
-                    </div>
-                    <div class="cv-item">
-                        <div class="cv-item-head">
-                            <h4>Akademickie Liceum Ogólnokształcące Politechniki Wrocławskiej (ALO PWr)</h4>
-                            <span class="cv-date">2022 - 2026</span>
-                        </div>
-                        <span class="cv-meta">secondary school · graduated (Matura exam)</span>
-                    </div>
+                    <h3><svg class="icon icon-inline" aria-hidden="true"><use href="#i-lang"></use></svg>Languages</h3>
+                    <ul class="cv-list cv-list-inline">
+                        <li>Polish - native</li>
+                        <li>English - B2</li>
+                        <li>German - A1</li>
+                    </ul>
                 </article>
             </aside>
         </div>
@@ -1193,10 +1195,12 @@
                 </div>
                 <div class="project-info">
                     <h3 class="project-title">Personal project manager (2026)</h3>
-                    <p class="project-description">A Flask web app, installable as a PWA. Each project is one living document: every heading in the plan becomes a step on the timeline, so it is easy to go from plan to action. It also tracks time per project and turns it into statistics. Through an MCP server, Claude reads my plan, manages tasks and books work sessions. It runs in Docker on my own server and I use it every day; the demo below is a read-only copy.</p>
+                    <p class="project-description">A Flask web app (PWA) I use to plan my studies and projects. I break each task into steps and set how many work sessions it needs, and the app keeps track of deadlines and points out what needs attention. I split each day into three blocks, so I focus on a few things instead of a long to-do list. Through its own MCP server, Claude reads plans, books sessions and updates tasks, but it cannot see the content of private projects.</p>
                     <div class="project-tags">
                         <span class="tag">Python</span>
                         <span class="tag">Flask</span>
+                        <span class="tag">MCP</span>
+                        <span class="tag">SQLite</span>
                         <span class="tag">HTML/CSS/JS</span>
                         <span class="tag">Docker</span>
                         <span class="tag">In production</span>
@@ -1215,11 +1219,17 @@
                 </div>
                 <div class="project-info">
                     <h3 class="project-title">Wiki AI (2026)</h3>
-                    <p class="project-description">A knowledge base that Claude searches and updates through MCP. It holds my university notes and the documentation of my systems.</p>
+                    <p class="project-description">An external memory for Claude, available through its own MCP server. It makes it easy to automate saving university materials and documenting projects, and keeps decisions between conversations. The collected lectures support studying with AI, and every change is visible in the history.</p>
                     <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
                         <span class="tag">MCP</span>
                         <span class="tag">Claude</span>
+                        <span class="tag">Docker</span>
                         <span class="tag">In production</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/SzymonEls/wiki-ai" data-print="github.com/SzymonEls/wiki-ai" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
                     </div>
                 </div>
             </article>
@@ -1239,14 +1249,38 @@
                         <span class="tag">Team project</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Metal-Pipe-Org/Metal-Planner" data-print="github.com/Metal-Pipe-Org/Metal-Planner" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>More on GitHub</a>
+                        <a href="https://metal-testing.sze.one" data-print="metal-testing.sze.one" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-ext"></use></svg>Live Demo</a>
+                        <a href="https://github.com/Metal-Pipe-Org/Metal-Planner" data-print="github.com/Metal-Pipe-Org/Metal-Planner" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
                     </div>
                 </div>
             </article>
 
-            <!-- Karta Projektu 4. no-print: na wydruku ta karta znika,
-                 żeby CV zostało na jednej kartce A4 (patrz @media print). -->
-            <article class="project-card no-print">
+            <!-- Karta Projektu 4. print-new-page: na wydruku od tej karty
+                 zaczyna się druga strona (patrz @media print). -->
+            <article class="project-card print-new-page">
+                <div class="project-image">
+                    <img src="stacja-diagnostyczna.png" alt="Booking system for vehicle inspection stations - staff panel" width="900" height="715" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Booking system for vehicle inspection stations (2026)</h3>
+                    <p class="project-description">A website for a vehicle inspection station with online booking and a staff panel that holds the schedule, the client database and visit statistics. Clients who agree get automatic e-mail and SMS reminders about their next inspection. Prices, opening hours and message texts can be changed in the panel, without a programmer. A demo built on own initiative, with sample data.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">SMTP / SMSAPI</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Demo</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://diagnosta.sze.one" data-print="diagnosta.sze.one" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-ext"></use></svg>Live Demo</a>
+                        <a href="https://github.com/SzymonEls/stacja-diagnostyczna" data-print="github.com/SzymonEls/stacja-diagnostyczna" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Karta Projektu 5 -->
+            <article class="project-card">
                 <div class="project-image">
                     <img src="container-updater.png" alt="Auto deploy system - logi container-updatera" width="800" height="382" loading="lazy" decoding="async">
                 </div>
@@ -1261,14 +1295,13 @@
                         <span class="tag">In production</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/SzymonEls/container-updater" data-print="github.com/SzymonEls/container-updater" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>More on GitHub</a>
+                        <a href="https://github.com/SzymonEls/container-updater" data-print="github.com/SzymonEls/container-updater" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
                     </div>
                 </div>
             </article>
 
-            <!-- Karta Projektu 5. no-print: na wydruku ta karta znika,
-                 żeby CV zostało na jednej kartce A4 (patrz @media print). -->
-            <article class="project-card no-print">
+            <!-- Karta Projektu 6 -->
+            <article class="project-card">
                 <div class="project-image">
                     <img src="minecraft-auth2.png" alt="Minecraft Server Auth plugin - komunikaty logowania w grze" width="560" height="400" loading="lazy" decoding="async">
                 </div>
@@ -1284,7 +1317,7 @@
                         <span class="tag">Used in production</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/alo-mc/mc-authplugin" data-print="github.com/alo-mc/mc-authplugin" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>More on GitHub</a>
+                        <a href="https://github.com/alo-mc/mc-authplugin" data-print="github.com/alo-mc/mc-authplugin" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="icon icon-inline" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
                     </div>
                 </div>
             </article>
